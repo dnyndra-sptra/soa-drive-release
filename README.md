@@ -6,6 +6,7 @@ Dua aplikasi dalam satu tempat, siap diunduh:
 |---|---|
 | `soa-scanner/SOAScanner-1.3.0.apk` | APK SOA Scanner v1.3.0 (Android 8.0+) |
 | `agentsdeck-drive/agentsdeck-drive-src-8f49ec6.zip` | Source code AgentsDeck Drive (siap dijalankan) |
+| `scripts/setup-oracle-drive.sh` | Skrip pasang Drive + Tailscale otomatis di VPS baru (Ubuntu 22.04/24.04, mis. Oracle Cloud Always Free) |
 
 `SHA256SUMS` — checksum kedua berkas di atas.
 
@@ -30,3 +31,19 @@ npm start            # buka http://127.0.0.1:8090
 
 Panduan lengkap (instalasi, autostart systemd, akses internet via domain/Tailscale, backup/restore):
 lihat `README.md` di dalam zip, atau https://github.com/dnyndra-sptra/agentsdeck-drive
+
+## Pindah ke VPS baru (Oracle Cloud Always Free)
+
+1. Daftar https://www.oracle.com/cloud/free/ → pilih region terdekat (mis. Singapore), verifikasi kartu (tidak ditagih).
+2. Create Compute instance: image **Ubuntu 24.04**, shape **VM.Standard.A1.Flex** (4 OCPU / 24 GB, Always Free) — kalau muncul "Out of host capacity", coba shape **VM.Standard.E2.1.Micro** (1 GB RAM, cukup) atau ulangi beberapa kali / ganti Availability Domain.
+3. Unduh private key SSH saat membuat instance (wajib disimpan).
+4. Login: `ssh -i ~/kunci.key ubuntu@<IP-publik>` lalu jalankan sebagai root:
+   ```bash
+   sudo -i
+   # opsional: pulihkan data Drive dulu
+   # curl -LO <link arsip data-20261230.tar.gz dari repo privat vps-backup> && mv data-20261230.tar.gz /root/drive-data.tar.gz
+   curl -fsSLO https://raw.githubusercontent.com/dnyndra-sptra/soa-drive-release/main/scripts/setup-oracle-drive.sh
+   bash setup-oracle-drive.sh
+   ```
+5. Saat skrip meminta login Tailscale, ikuti URL-nya (atau pakai auth key). Setelah selesai, buka `https://<nama-mesin>.<tailnet>.ts.net` dari HP/laptop yang login Tailscale yang sama.
+6. Di Oracle, tidak perlu membuka port apa pun — koneksi masuk lewat Tailscale (keluar).
