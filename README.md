@@ -34,8 +34,8 @@ lihat `README.md` di dalam zip, atau https://github.com/dnyndra-sptra/agentsdeck
 
 ## Pindah ke VPS baru (Oracle Cloud Always Free)
 
-1. Daftar https://www.oracle.com/cloud/free/ → pilih region terdekat (mis. Singapore), verifikasi kartu (tidak ditagih).
-2. Create Compute instance: image **Ubuntu 24.04**, shape **VM.Standard.A1.Flex** (4 OCPU / 24 GB, Always Free) — kalau muncul "Out of host capacity", coba shape **VM.Standard.E2.1.Micro** (1 GB RAM, cukup) atau ulangi beberapa kali / ganti Availability Domain.
+1. Daftar https://www.oracle.com/cloud/free/ → pilih home region. Cek apakah **Indonesia North (Batam) `ap-batam-1`** muncul di formulir pendaftaran; kalau ada, pilih itu (terdekat). Kalau tidak ada / shape Always Free tidak tersedia, pilih **Singapore**. **Home region tidak bisa diganti setelah daftar** dan instance Always Free hanya bisa dibuat di home region.
+2. Create Compute instance: image **Ubuntu 24.04**, shape **VM.Standard.A1.Flex** (Always Free: total 2 OCPU / 12 GB per akun, mis. 2 OCPU + 12 GB satu instance) — kalau muncul "Out of host capacity", coba shape **VM.Standard.E2.1.Micro** (1 GB RAM, cukup) atau ulangi beberapa kali / ganti Availability Domain (Batam hanya punya 1 AD).
 3. Unduh private key SSH saat membuat instance (wajib disimpan).
 4. Login: `ssh -i ~/kunci.key ubuntu@<IP-publik>` lalu jalankan sebagai root:
    ```bash
