@@ -94,5 +94,7 @@ tailscale serve --bg 8090 || true
 echo
 echo "Selesai. Buka salah satu:"
 echo "  - http://127.0.0.1:8090 (di server ini)"
-tailscale status --json 2>/dev/null | grep -oE '"DNSName":"[^"]+"' | head -1 | sed 's/.*"DNSName":"\(.*\)\."}/\1/' | awk '{print "  - https://" $1 ".<tailnet>.ts.net  (dari perangkat lain yang login Tailscale yang sama)"}'
+echo "  - URL Tailscale di bawah ini (dari HP/laptop yang login akun Tailscale sama):"
+tailscale serve status 2>/dev/null || true
+tailscale ip -4 2>/dev/null | sed 's/^/  IP Tailscale: /'
 echo "  Sandi awal (kalau data kosong): cat $APP_DIR/data/initial-password.txt"
